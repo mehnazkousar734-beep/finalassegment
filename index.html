@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylish Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#141E30,#243B55);
+}
+
+.calculator{
+    width:340px;
+    background:#1f2937;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,.5);
+}
+
+#display{
+    width:100%;
+    height:70px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#111827;
+    color:white;
+    font-size:32px;
+    text-align:right;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+button{
+    height:65px;
+    border:none;
+    border-radius:12px;
+    font-size:22px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.number{
+    background:#374151;
+    color:white;
+}
+
+.operator{
+    background:#f59e0b;
+    color:white;
+}
+
+.equal{
+    background:#10b981;
+    color:white;
+}
+
+.clear{
+    background:#ef4444;
+    color:white;
+}
+
+.zero{
+    grid-column:span 2;
+}
+</style>
+
+</head>
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+
+<button class="clear" onclick="clearAll()">C</button>
+<button class="operator" onclick="getNumber('/')">/</button>
+<button class="operator" onclick="getNumber('*')">×</button>
+<button class="operator" onclick="deleteOne()">⌫</button>
+
+<button class="number" onclick="getNumber('7')">7</button>
+<button class="number" onclick="getNumber('8')">8</button>
+<button class="number" onclick="getNumber('9')">9</button>
+<button class="operator" onclick="getNumber('-')">−</button>
+
+<button class="number" onclick="getNumber('4')">4</button>
+<button class="number" onclick="getNumber('5')">5</button>
+<button class="number" onclick="getNumber('6')">6</button>
+<button class="operator" onclick="getNumber('+')">+</button>
+
+<button class="number" onclick="getNumber('1')">1</button>
+<button class="number" onclick="getNumber('2')">2</button>
+<button class="number" onclick="getNumber('3')">3</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button class="number zero" onclick="getNumber('0')">0</button>
+<button class="number" onclick="getNumber('.')">.</button>
+
+</div>
+
+</div>
+
+<script>
+
+let display = document.getElementById("display");
+
+function getNumber(value){
+    display.value += value;
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }
+    catch{
+        display.value = "Error";
+    }
+}
+
+function clearAll(){
+    display.value = "";
+}
+
+function deleteOne(){
+    display.value = display.value.slice(0,-1);
+}
+
+</script>
+
+</body>
+</html>
